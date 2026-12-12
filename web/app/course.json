@@ -3,16 +3,35 @@
     "group": "getting-started",
     "id": "introduction",
     "label": "Introduction",
-    "title": "Build your first Mayfest project",
-    "desc": "Learn the team\u2019s mobile and web tools by building two versions of a festival guide.",
+    "title": "Build a festival guide for Dillo Day",
+    "desc": "Imagine you\u2019re at North Tent. You want to know who\u2019s playing there next, when they start and how to save the set. You\u2019ll build a phone app and a website that help someone answer those questions.",
     "sections": [
       [
-        "The project",
-        "A festivalgoer wants to find the next set, open its details and save it for later. Start with the supplied fictional schedule so you can develop without a production account."
+        "Try the schedule before you write code",
+        "A set is one artist\u2019s performance. Our practice schedule has three fictional sets. You can try the website right now, before you install anything.",
+        "Open the project demo below. Choose North Tent under Stage and click Show sets.",
+        "You should see only Paper Moons. Open the artist\u2019s name to find the time and stage.",
+        "Go back, choose All stages and click Show sets again. Can you find Lake Effect at 14:00 (2 p.m.)?"
       ],
       [
-        "How to use this guide",
-        "Read the setup lessons in order. Then work through the project instructions on a feature branch. Finish each task by checking the behavior on your own screen and showing it to a teammate."
+        "What you\u2019ll build",
+        "The starter is a small working project you\u2019ll copy into your own GitHub account. It already lists the artists and opens their details. You\u2019ll use the same three sets throughout the course.",
+        "On the phone, add a stage filter and a way to save a set. Close the app and open it again to check that your pick is still there.",
+        "On the website, add artist search. Someone who searches for Paper Moons while looking at Lake Stage should see an explanation and a way to reset the filters.",
+        "Practice updating the lineup, showing stages on a map and keeping useful information visible when the phone loses service."
+      ],
+      [
+        "How to work through the guide",
+        "Start with Getting Started to learn the tools and run your copy. The design lessons and mobile workshop show you how to sketch a screen, build it and try it on a phone. Project Instructions lists the six changes you\u2019ll make in your own copy.",
+        "For each change, write down what a visitor should see. Try it yourself, then write a test that catches a mistake.",
+        "Share your changes on GitHub in a pull request (PR). This is a page where someone can read your changes and leave comments before you add them to the main version.",
+        "Use the autograder to check your test cases and schedule search. It can\u2019t tell you whether a visitor can find the right button, so show your screen to another person too."
+      ],
+      [
+        "Who is my teammate?",
+        "A teammate is another Mayfest Tech member you ask to try your work or review your code. You can start on your own. If you don\u2019t know who to ask, contact the tech lead who shared this guide.",
+        "Try asking, \u201cCan you find the North Tent set without me telling you where to tap?\u201d Watch where they pause and note one change that would help.",
+        "While you wait for a reviewer, record a short walkthrough and keep working. Save the review request for someone who can open your private copy."
       ]
     ]
   },
@@ -20,24 +39,38 @@
     "group": "getting-started",
     "id": "technologies",
     "label": "Tech Stack",
-    "title": "The Mayfest technology stack",
-    "desc": "Follow one festival set from a data record to a phone screen and a web page.",
+    "title": "What each tool does",
+    "desc": "Follow Lake Effect from a file on your computer to a row on a phone. You can come back to this page whenever you see an unfamiliar name. The next two lessons explain what to install.",
     "sections": [
       [
-        "React Native and Expo",
-        "Dillo Day 2026 uses Expo SDK 52 and React Native 0.76. A screen under mobile/app becomes a route through Expo Router. NativeWind lets you apply utility classes to native components."
+        "Where the schedule comes from",
+        "Open a file called `schedule.json` in the starter and you\u2019ll see a list of sets. JSON is a way to store labeled information as text. Lake Effect has an artist name, a stage, a time and a short identifier (`lake`). The identifier lets the app open the right set even when two artists have the same name."
       ],
       [
-        "Storage and identity",
-        "AsyncStorage keeps small values between launches on a device. Firestore stores data shared across devices. Firebase Auth identifies the signed-in user so rules can limit access to personal favorites."
+        "How one row becomes a list",
+        "React lets you describe a piece of a screen once and reuse it. That piece is called a component. Imagine a row with an artist name above a time. Give the row different data for each set and you have a schedule.",
+        "TypeScript checks the code as you write it. If your row expects a time and you type `show.tiem` instead of `show.time`, your editor can flag the typo before you run the app.",
+        "Figma is where you sketch the row first. Try a long artist name there to see how much room the text needs."
       ],
       [
-        "Next.js and the web",
-        "The companion website uses Next.js App Router. A page.tsx renders a URL and a route.ts returns data. The earlier Mayfest learning app also uses Tailwind, Drizzle, Postgres and NextAuth."
+        "How it works on a phone",
+        "React Native turns React components into phone controls such as text and scrolling lists. Expo provides the tools to build and run the app. The starter uses Expo SDK 52, the version of the toolkit used for Dillo Day 2026.",
+        "Expo Router connects a screen to an address. Tapping Lake Effect opens `/event/lake`. The detail screen uses `lake` to look up that set.",
+        "NativeWind lets you style those controls with short names such as `font-bold`. Xcode builds the iPhone app on a Mac. Its Simulator lets you try the app on a virtual iPhone."
       ],
       [
-        "Delivery",
-        "Use GitHub pull requests for code review. GitHub Actions runs checks, EAS builds mobile binaries, and Vercel serves website previews."
+        "How it works in a browser",
+        "Next.js uses React to build the website. The file `web/app/demo/page.tsx` describes the page at `/demo`. CSS controls how the page looks, including spacing, colors and what happens on a narrow screen.",
+        "An API is a way for one program to ask another for data. The website\u2019s `/api/schedule` address returns the list of sets as JSON. The demo page and the API use the same rule to filter that list."
+      ],
+      [
+        "What happens when you save a set",
+        "AsyncStorage can remember a saved set on this phone after you close the app. For updates that everyone should see, like a new start time, you\u2019ll practice using Firestore, a shared database. Firebase Authentication identifies who signed in so access rules can keep personal lists separate."
+      ],
+      [
+        "How the team shares changes",
+        "VS Code is where you edit files. Git records snapshots of your work called commits. GitHub stores those commits online so a reviewer can see what changed.",
+        "GitHub Actions runs checks automatically when you push changes. Vercel can give you a link to a working website preview. Expo Application Services (EAS) can build a version of the phone app for someone else to install."
       ]
     ]
   },
@@ -45,30 +78,25 @@
     "group": "getting-started",
     "id": "prereqs",
     "label": "Prerequisites",
-    "title": "Set up your accounts for Mayfest development",
-    "desc": "Get ready to contribute to the mobile app and the website. You can complete the first lessons with local tools and fictional data.",
+    "title": "Get access to the starter",
+    "desc": "You need a GitHub account to copy the private starter. You can read this guide and try the demo while you wait for access.",
     "sections": [
       [
-        "GitHub account setup",
-        "GitHub is where the Mayfest team reviews changes and keeps project history.",
+        "Sign in to GitHub",
+        "A repository, or repo, is a project folder with a history of changes. Mayfest keeps the starter in a private repository.",
         "Sign in to GitHub or create an account at https://github.com/signup.",
-        "Verify your email and enable two-factor authentication in your account settings. Save your recovery codes privately.",
-        "Share your GitHub username with your tech lead if you need access to a team repository."
+        "Verify your email. Turn on two-factor authentication in Settings so signing in also requires a second check, such as a code from your phone. Keep recovery codes private."
       ],
       [
-        "Expo and mobile builds",
-        "You can run the mobile exercises locally. When you reach the internal-build exercise, use a personal training project on Expo.",
-        "Create an Expo account at https://expo.dev/signup if you plan to use hosted builds.",
-        "Keep the training project separate from the published Dillo Day app."
+        "Check that you can open the project",
+        "With the account you plan to use for Mayfest, open https://github.com/mayfest/mayfest-tech-starter-26-27.",
+        "Look for Use this template. You\u2019ll use that button in the next lesson.",
+        "If GitHub shows a 404 (page not found), check which account you\u2019re using and look for a pending invitation. If you still can\u2019t open it, send your GitHub username to your Mayfest Tech lead and ask for starter access."
       ],
       [
-        "Firebase and web services",
-        "The starter reads a local schedule. For the backend lesson, use the Firebase emulators. A hosted Supabase project and Vercel account are optional for the database and preview exercises."
-      ],
-      [
-        "Ready to continue?",
-        "Open Development Environment next. Your first checkpoint is to see the same three fictional artists on the phone and the website.",
-        "After setup, open Design and testing in the sidebar for a worked example before starting the mobile exercises."
+        "What can wait",
+        "The starter uses fictional data from files on your computer. You can start without a database, an Expo account or a paid Apple developer account. You\u2019ll need a Mac with Xcode for the iPhone Simulator exercise. You can start the website on Windows, macOS or Linux.",
+        "Later, an Expo account lets you build a phone app online. A Vercel account lets you publish a website preview for the autograder. Use separate practice projects and keep the live festival services untouched."
       ]
     ]
   },
@@ -76,30 +104,42 @@
     "group": "getting-started",
     "id": "development-environment",
     "label": "Development Environment",
-    "title": "Run the project on your machine",
-    "desc": "Use separate terminals for the mobile and web apps.",
+    "title": "Run your copy of the project",
+    "desc": "Keep this guide open in your browser. Make your changes in your own copy of the starter. Your first goal is to see Lake Effect, Paper Moons and Static Bloom on the website.",
     "sections": [
       [
-        "Get your starter app",
-        "Sign in to GitHub with the account invited by Mayfest and open https://github.com/mayfest/mayfest-tech-starter-26-27.",
-        "Choose Use this template, then Create a new repository. Set visibility to Private. Clone your copy in VS Code and run `node --test tests/*.cjs` from the project root.",
-        "Build in your student repository. Keep this instructions site open alongside it."
+        "Install the tools",
+        "A terminal is a window where you type commands. Run each command separately and wait for it to finish before entering the next one.",
+        "Install VS Code from https://code.visualstudio.com and Git from https://git-scm.com/downloads.",
+        "Install Node.js 20 for this project from https://nodejs.org/dist/latest-v20.x/ (choose the .pkg installer for Mac or the .msi installer for Windows). Node runs JavaScript on your computer. It comes with npm, which installs the code libraries the project uses.",
+        "Restart VS Code and choose Terminal \u2192 New Terminal. Run `git --version`, `node --version` and `npm --version`. Each should print a version. For Node, look for `v20` at the start."
       ],
       [
-        "Check your tools",
-        "Install Git, VS Code, Node 20 and npm. In a terminal run `node --version` and `npm --version`. Open the onboarding repository folder in VS Code."
+        "Make a private copy",
+        "Open https://github.com/mayfest/mayfest-tech-starter-26-27 while signed in.",
+        "Select Use this template \u2192 Create a new repository. Choose your own account, name the project, select Private and create it.",
+        "On your new repository\u2019s page, click Code \u2192 HTTPS and copy the address. Check that the address contains your GitHub username.",
+        "In VS Code, open View \u2192 Command Palette and choose Git: Clone. Paste the address, choose a folder and open the downloaded project. Cloning means copying the repository onto your computer."
+      ],
+      [
+        "Run your first tests",
+        "The top folder is called the project root. In VS Code\u2019s Explorer, look for `mobile`, `web` and `tests` side by side.",
+        "Open Terminal \u2192 New Terminal in this project. Run `node --test tests/*.cjs`. The tests check the schedule and the stage filter. Look for zero failures.",
+        "If the command can\u2019t find the files, run `pwd` to see your current folder. Open the folder containing all three directories in VS Code and start a new terminal."
       ],
       [
         "Start the website",
-        "From the repository root run `cd web`, then `npm ci` and `npm run dev`. Open the URL printed by Next.js. Visit /demo for the festival schedule."
+        "Use the same terminal. The command `cd` means change directory.",
+        "Run `cd web`, then `npm ci`. This installs the exact library versions listed in the project. The first install may take a few minutes.",
+        "Run `npm run dev`. This starts a local server that shows your website in a browser. Leave it running.",
+        "Open the Local address printed in the terminal and add `/demo` at the end, for example `http://localhost:3000/demo`. Choose North Tent and click Show sets. Only Paper Moons should remain."
       ],
       [
-        "Start the mobile app",
-        "In a second terminal run `cd mobile`, then `npm ci` and `npm start`. Use a client compatible with SDK 52. For a native build use `npm run ios` with Xcode or `npm run android` with Android Studio."
-      ],
-      [
-        "Check the starter",
-        "Tap Lake Effect on mobile and open the same set in the web demo. From the repository root run `node --test tests/*.cjs`. Both checks should pass before you edit a fixture."
+        "Try the phone app",
+        "On a Mac, follow the Xcode and Simulator lesson to install an iPhone simulator. If you\u2019re working on the website first, continue to Design and testing and return here later.",
+        "Open a second terminal at the project root. Run `cd mobile`, then `npm ci`. Each app has its own libraries.",
+        "Run `npm run ios -- --device` and choose an iPhone simulator. If Expo asks for a bundle identifier, enter a unique name for your practice app, such as `com.yourname.festivalguide`. The first build takes time.",
+        "Open Lake Effect. Check for Lake Stage and 14:00, then go back to the schedule. On Android, start an emulator in Android Studio and use `npm run android` instead."
       ]
     ]
   },
@@ -108,33 +148,36 @@
     "id": "design-and-testing",
     "label": "Design and testing",
     "title": "Design and test a stage filter",
-    "desc": "Follow one decision from a festivalgoer\u2019s question through a sketch, a failing test and a working feature.",
+    "desc": "The starter website already filters sets by stage. You\u2019ll use that working example to learn how to spot a bug before you build the same feature on a phone.",
     "sections": [
       [
-        "Start with the visitor",
-        "Imagine you are standing at North Tent and want to know who plays there next. Write one acceptance example before opening the editor.",
-        "Given the original three sets, when I choose North Tent, I see only Paper Moons. When I choose All stages again, all three return in their original order.",
-        "Sketch the all-stages, one-stage and empty states. For each, name the next action a visitor can take. In the empty state include a way back to the full schedule."
+        "Describe what should happen",
+        "Imagine you\u2019re standing at North Tent. How would you find the next artist? Write down the result you expect before touching the code.",
+        "Sketch the full schedule, the list after choosing North Tent and a screen with no matches. Give the visitor a way to see all stages again.",
+        "Try the website with just the keyboard. Use Tab to reach Stage, select North Tent with the arrow keys and activate Show sets. You should see only Paper Moons. Choose All stages and check that all three sets return in their original order."
       ],
       [
-        "Choose the smallest useful boundaries",
-        "Filtering is one rule used by two interfaces. Put it in a function that receives the records and the chosen stage. The function should know nothing about React, URLs or JSON responses.",
-        "Read `web/lib/schedule.cjs`. The page turns records into links; the API turns the same records into JSON. Change the matching rule in one place and both should agree.",
-        "Compare two interaction designs. A native select gives keyboard users standard controls and fits a long stage list. Always-visible stage buttons are faster to scan when there are only two. Explain which you would choose for the mobile screen."
+        "Find the rule",
+        "Open `web/lib/schedule.cjs`. The function `filterByStage` takes a list and a stage name and returns the matching sets. Both the web page and the API use it.",
+        "Open `tests/stage-filter.test.cjs`. The test uses a tiny pretend schedule with IDs first, second and third. Which ID belongs to North Tent?",
+        "In a new terminal at the project root, run `node --test tests/stage-filter.test.cjs`. Each test compares the result you expect with the result the code actually returns."
       ],
       [
-        "Watch a test catch a mistake",
-        "Open tests/stage-filter.test.cjs. On a throwaway branch, temporarily return every record for every query. Run `node --test tests/stage-filter.test.cjs`. Read the expected IDs and the actual IDs in the North Tent failure. Restore the implementation and rerun.",
-        "Add a new example for a stage containing two artists with the same display name and different IDs. Predict the result before running it. The stage filter must preserve both records."
+        "Make a test fail on purpose",
+        "Start with all tests passing. This experiment shows whether they can catch a real mistake.",
+        "In `web/lib/schedule.cjs`, temporarily replace the line beginning with `return shows.filter` with `return shows;` and save. Run the same test command again.",
+        "Find the North Tent example. It expected only `second` but got all three IDs. Undo your one edit, save and run the tests again. Check that every test passes before you continue.",
+        "Now add a test with two acts that have the same name and different IDs on one stage. Check that both IDs appear in the original order. This helps catch code that accidentally drops a set."
       ],
       [
-        "Test the seams",
-        "A passing function test cannot tell you whether the API reads the right query parameter. Start the web server. Run `MAYFEST_BASE_URL=http://localhost:3000 node --test tests/http.mjs` from the repository root, adjusting the port to match your terminal.",
-        "Now use only the keyboard in the project demo. Find the Stage label, choose North Tent, activate Show sets and follow Paper Moons. Navigate Back and confirm your selection remains. Try /demo?stage=Unknown and recover using See all stages."
+        "Check what the visitor gets",
+        "A test of one function can pass even if the website sends it the wrong stage. Check both ways of using the filter while your local website runs.",
+        "Open `/api/schedule?stage=North%20Tent` on the same local server. The browser uses `%20` for a space. Look for a single result with the ID `paper`.",
+        "Open `/demo?stage=Unknown`. You should see an empty schedule and a See all stages link. Follow it to get back to all three sets."
       ],
       [
-        "Bring evidence to review",
-        "Include the user story, your sketch or screenshots, the exact tests run, one failure you observed before the fix, and one limitation. Ask a teammate to try the task without hearing your explanation first."
+        "Ask for a review",
+        "Ask another Mayfest Tech member to find Paper Moons without hints. Include your sketch, the command you ran, what failed during the experiment and what passed after you undid the change. If you\u2019re working alone, record the steps so a reviewer can try them later."
       ]
     ]
   },
@@ -189,8 +232,8 @@
       ],
       [
         "Review before merging",
-        "Read git diff and explain each changed branch to a teammate. Run the root tests and mobile typecheck. Reproduce the normal, empty and reset states in Simulator. Compare the result to the Figma frame. A tool saying it ran a check is not evidence that the check passed on your device.",
-        "Attach the prompt, a short diff summary, test output and screenshots to the PR. Describe one suggestion you changed or rejected and why. If you do not have an assistant account, complete the same workflow with a teammate."
+        "Read git diff and explain each changed branch to another Mayfest Tech member. Run the root tests and mobile typecheck. Reproduce the normal, empty and reset states in Simulator. Compare the result to the Figma frame. A tool saying it ran a check is not evidence that the check passed on your device.",
+        "Attach the prompt, a short diff summary, test output and screenshots to the PR. Describe one suggestion you changed or rejected and why. If you do not have an assistant account, complete the same workflow with another Mayfest Tech member."
       ],
       [
         "Tool references",
@@ -305,7 +348,7 @@
       [
         "Verify the visitor journey",
         "Launch to Schedule, open a set and go back. Visit Map, then Info, then return to Schedule. Open an unknown event ID and confirm the fallback is readable.",
-        "Ask a teammate to find a stage and return to the lineup without instructions. Record the first wrong tap and revise a label or navigation decision based on what you observe."
+        "Ask another Mayfest Tech member to find a stage and return to the lineup without instructions. Record the first wrong tap and revise a label or navigation decision based on what you observe."
       ]
     ]
   },
@@ -465,7 +508,7 @@
     "sections": [
       [
         "Build it",
-        "Run typecheck in each app, the fixture tests at the root, and npm run build in web. Check the Dillo workflow linked in the README. Add a formatting check with Prettier and a lint check with ESLint to the training workflow in your PR. Demonstrate that a deliberately failing change is caught, then fix it. Have a teammate reproduce the README steps from a clean clone.",
+        "Run typecheck in each app, the fixture tests at the root, and npm run build in web. Check the Dillo workflow linked in the README. Add a formatting check with Prettier and a lint check with ESLint to the training workflow in your PR. Demonstrate that a deliberately failing change is caught, then fix it. Ask another Mayfest Tech member to download a fresh copy and follow the README.",
         "Read the Dillo EAS profiles. Identify the simulator build, the internal preview and the store release. Explain which one a reviewer should receive and why. Prepare an eas.json for a separate training project and a Vercel preview plan for the web app. No store submission or production deployment is part of this assignment."
       ],
       [

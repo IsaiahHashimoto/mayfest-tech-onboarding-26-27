@@ -7,8 +7,14 @@ test("the entry point leads to the course", async () => {
   assert.equal(r.status, 200);
   assert.equal(
     new URL(r.url).pathname,
-    "/instructions/getting-started/prereqs",
+    "/instructions/getting-started/introduction",
   );
+});
+test("existing prerequisites links still work and the brand links to the introduction", async () => {
+  const r = await get("/instructions/getting-started/prereqs");
+  assert.equal(r.status, 200);
+  assert.equal(r.redirected, false);
+  assert.match(await r.text(), /<a[^>]*href="\/instructions\/getting-started\/introduction"[^>]*>Mayfest Learning App<\/a>/);
 });
 test("the design lesson is reachable and unknown lessons return 404", async () => {
   assert.equal(

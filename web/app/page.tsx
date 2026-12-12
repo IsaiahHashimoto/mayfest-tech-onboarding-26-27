@@ -3,5 +3,5 @@ import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 
 export default function Home() {
-  redirect("/instructions/getting-started/prereqs");
+  redirect("/instructions/getting-started/introduction");
 }

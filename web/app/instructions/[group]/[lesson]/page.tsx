@@ -48,7 +48,7 @@ export default function Page({
         Skip to lesson
       </a>
       <header>
-        <Link className="brand" href="/">
+        <Link className="brand" href={url(pages[0])}>
           Mayfest Learning App
         </Link>
         <nav>
@@ -125,6 +125,12 @@ export default function Page({
                     </a>
                   </p>
                 )}
+              {p.id === "introduction" && h === p.sections[0][0] && (
+                <p><Link href="/demo" target="_blank" rel="noopener">Open the project demo in a new tab ↗</Link></p>
+              )}
+              {p.id === "development-environment" && h === "Try the phone app" && (
+                <p><Link href="/instructions/mobile-workshop/xcode">Open the Xcode and Simulator lesson →</Link></p>
+              )}
               {examples[p.id]?.[h] && (
                 <pre className="example">
                   <code>{examples[p.id][h]}</code>

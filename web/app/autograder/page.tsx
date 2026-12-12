@@ -101,10 +101,12 @@ export default function Autograder() {
           </ol>
         )}
       </details>
-      <h2>What needs a teammate?</h2>
+      <h2>What should another Mayfest Tech member review?</h2>
       <p>
-        Use screenshots and a walkthrough for Figma fidelity, accessibility,
-        iPhone behavior and code review. Record those observations separately from the automated assignment scores.
+        Show your reviewer the app and your Figma sketch. Ask them to try the
+        screen on an iPhone, check accessibility and read your code. If you
+        need help finding a reviewer, ask your Mayfest Tech lead. Keep review
+        notes separate from your automated scores.
       </p>
     </main>
   );
