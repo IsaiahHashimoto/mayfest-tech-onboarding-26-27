@@ -59,3 +59,16 @@ Start at /instructions/mobile-workshop/xcode for the iPhone simulator lab. Conti
 ## Grade student work
 
 Open /autograder to grade two independent milestones. The server calls a student-owned Vercel preview for the ten-point schedule and search rubric. For the six-point test-design exercise, it executes submitted input/expected-output examples against the reference stage filter and six deliberately faulty implementations. The optional local report is diagnostic only. Reviewers should rerun the submitted examples or the exact deployment URL before recording a grade. No grades or student identities are stored.
+
+## Optional Cloudflare preview
+
+On a practice branch, copy the three files inside `examples/cloudflare/` into `web/`. Merge any existing configuration manually. In `web/`, run the following commands after `npm ci`.
+
+```sh
+npm install @opennextjs/cloudflare@1.21.0
+npm install --save-dev wrangler@4.173.1
+npx opennextjs-cloudflare build
+npx opennextjs-cloudflare preview
+```
+
+Open the printed local address and try `/demo`, `/event/paper` and `/api/schedule?stage=North%20Tent`. Stop the preview with Control+C. This exercise uses the student starter and does not publish a Worker.

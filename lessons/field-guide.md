@@ -137,13 +137,13 @@ Paste just the HTTPS address ending in `.vercel.app` into the autograder. Choose
 
 Optional hosting exercise. OpenNext packages your Next.js project for Cloudflare Workers. Wrangler runs it on your computer so you can check for differences from Vercel before deploying anything.
 
-Make a new practice branch. In `web`, run the commands below. If asked to generate OpenNext and Wrangler configuration files, choose the local defaults and give the Worker a training-only name. Follow https://opennext.js.org/cloudflare/get-started for the configuration.
+Make a new practice branch in your starter copy. In VS Code, copy the three files inside `examples/cloudflare` directly into `web`. These are `next.config.mjs`, `open-next.config.ts` and `wrangler.jsonc`. Keep any settings you already added by merging them. Run the commands below from `web` after `npm ci`. For setup details, see https://opennext.js.org/cloudflare/get-started.
 
 Open the printed preview address. Check the schedule, the Paper Moons detail link and `/api/schedule?stage=North%20Tent`. Compare the results with Vercel and note any differences in your PR. Stop the preview with Control+C. You don’t need to publish a Worker.
 
 ```
-npm install @opennextjs/cloudflare
-npm install --save-dev wrangler
+npm install @opennextjs/cloudflare@1.21.0
+npm install --save-dev wrangler@4.173.1
 npx opennextjs-cloudflare build
 npx opennextjs-cloudflare preview
 ```

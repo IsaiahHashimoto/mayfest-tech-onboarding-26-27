@@ -7,7 +7,7 @@ export const examples: Record<string, Record<string, string>> = {
     "Read sets in schedule order": "import { createClient } from \"@supabase/supabase-js\";\n\n// Inside GET, before applying the filters\nconst db = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL!,\n  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!\n);\nconst { data: shows, error } = await db\n  .from(\"shows\")\n  .select(\"id, artist, stage, time\")\n  .order(\"position\");\nif (error) {\n  return Response.json({ error: \"Schedule unavailable\" }, { status: 503 });\n}"
   },
   "step-6": {
-    "Preview on Cloudflare Workers": "npm install @opennextjs/cloudflare\nnpm install --save-dev wrangler\nnpx opennextjs-cloudflare build\nnpx opennextjs-cloudflare preview"
+    "Preview on Cloudflare Workers": "npm install @opennextjs/cloudflare@1.21.0\nnpm install --save-dev wrangler@4.173.1\nnpx opennextjs-cloudflare build\nnpx opennextjs-cloudflare preview"
   },
   xcode: {
     "Prepare the simulator":
