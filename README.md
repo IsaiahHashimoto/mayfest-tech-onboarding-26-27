@@ -1,22 +1,43 @@
 # Mayfest Tech onboarding · 26–27
 
-This repository hosts the onboarding instructions. Students make a private copy of the [Mayfest starter](https://github.com/mayfest/mayfest-tech-starter-26-27) and follow these lessons to build a pocket festival guide and its companion website. A visitor should be able to find a set on either platform and save it on their phone. The three artists in this repo are fictional. No Mayfest account, API key or production database is needed to start.
+This repository hosts the onboarding instructions. Students make a private copy of the [Mayfest starter](https://github.com/mayfest/mayfest-tech-starter-26-27) and follow these lessons to build a pocket festival guide and its companion website. A visitor should be able to find a set on either platform and save it on their phone. The three artists in this repo are fictional. The private starter requires GitHub access. The public lessons use fictional data.
 
 ## First run
 
-Use Node 20 and npm. Open this repository in VS Code. The two apps have separate lockfiles because their framework tooling differs.
+Use Node 24 LTS and npm. Open this repository in VS Code. The two apps have separate lockfiles because their framework tooling differs.
 
 | From this folder | Run | First check |
 | --- | --- | --- |
-| `mobile/` | `npm ci`, then `npm start` | Open a development client or simulator compatible with Expo SDK 52. Tap Lake Effect and use Back. If you need a native build, run `npm run ios` with Xcode or `npm run android` with Android Studio and an emulator. |
+| `mobile/` | `npm ci`, then `npm run ios -- --device` | Choose an iPhone simulator. Open Lake Effect and use Back. Android users can start an emulator and run `npm run android`. |
 | `web/` | `npm ci`, then `npm run dev` | Visit http://localhost:3000 for the instructions or /demo for the example schedule. Open /api/schedule to inspect the JSON. |
 | Repository root | `node --test tests/*.cjs` | Check that every set has a valid time, a unique ID and identical records on both platforms. |
 
-Use the historical mobile versions for this course. A current Expo Go installation may require a newer SDK. Keep any framework upgrade in its own pull request.
+## Versions for 2026–27
+
+Use **Node 24 LTS** in both folders. If you use nvm, run `nvm install` and `nvm use` at the repository root. Use `npm ci` in each app to reproduce its lockfile.
+
+| Project | What runs here |
+| --- | --- |
+| `mobile/` | Expo SDK 58, React Native 0.88, React 19.3, Expo Router and StyleSheet. Use Xcode 26.4 or newer for iOS. |
+| `web/` | Next.js 16 App Router, React 19.3, TypeScript, CSS and Tailwind 4. The schedule lives at `/demo`. |
+| [Dillo Day 2026](https://github.com/mayfest/dilloday-app-2026) | Read the older Expo 52, React Native 0.76 and NativeWind code to understand the design. Keep the 2026–27 dependency files in your copy. |
+
+The schedule works without accounts for external services. The Firebase lab uses local emulators and the optional Supabase exercise uses a disposable PostgreSQL database. The autograder accepts a publicly accessible Vercel training deployment with `web` as the root. The Cloudflare Workers exercise uses an independent local OpenNext preview.
+
+## Run checks before review
+
+| Where | Commands | What they check |
+| --- | --- | --- |
+| Top folder | `node --test tests/*.cjs` | Schedule data and filter behavior |
+| `mobile/` | `npm run typecheck`, `npm test`, `npx expo install --check` | TypeScript, set details, invalid links and Expo compatibility |
+| `web/` | `npm run typecheck`, `npm test` | TypeScript, distinct artist links and the empty state |
+| `web/` | `npx playwright install chromium` once, then `npm run build` and `npm run test:e2e` | Browser navigation, stage filtering and reset against a production build |
+
+Rebuild after each web change before running the browser tests. Try the mobile flow in Simulator too. Record what you saw, one failure your tests caught and the commands you used in the pull request.
 
 ## Your assignment
 
-Start with [the guided labs](lessons/field-guide.md). The starter implements a schedule, detail routes and a read-only web endpoint. Filtering, saved sets and the backend are student assignments. Deliver one reviewed pull request per milestone. Include what you changed, how you tested it and one screenshot from each affected platform.
+Start with [the guided labs](lessons/field-guide.md). The starter implements a schedule, detail routes and a read-only web endpoint. Mobile filtering, artist search, saved sets and the backend are student assignments. Deliver one reviewed pull request per milestone. Include what you changed, how you tested it and one screenshot from each affected platform.
 
 ## Where the stack comes from
 
@@ -26,8 +47,6 @@ Start with [the guided labs](lessons/field-guide.md). The starter implements a s
 | [Dillo backend initialization](https://github.com/mayfest/dilloday-app-2026/blob/main/lib/app.ts) | Firebase Auth, Firestore and AsyncStorage for native auth persistence | Lab 4, with emulator data only |
 | [Dillo CI](https://github.com/mayfest/dilloday-app-2026/blob/main/.github/workflows/lint.yml) and [EAS profiles](https://github.com/mayfest/dilloday-app-2026/blob/main/eas.json) | Node 20, npm ci, Prettier and ESLint on PRs. Development, simulator, internal preview and store builds have different audiences. The manifest also configures Jest Expo. | Lab 6 and release walkthrough |
 | [Mayfest learning app](https://github.com/mayfest/mayfest-learning-app) | Next.js App Router, TypeScript, Tailwind, Drizzle/Postgres, Supabase and NextAuth with Spotify | Web starter and lab 5 |
-
-NativeWind is configured in the mobile starter. The web starter uses ordinary CSS so that the Tailwind migration is a discrete exercise. Firebase, maps, notifications and production deployment are follow-on exercises. Nothing here links to the festival’s live services.
 
 ## Design and testing walkthrough
 

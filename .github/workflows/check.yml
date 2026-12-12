@@ -9,7 +9,7 @@ jobs:
         with:
           node-version: 24
       - run: node --test tests/*.cjs
-      - run: npm ci && npm run typecheck
+      - run: npm ci && npm run typecheck && npm test
         working-directory: mobile
       - run: npm ci && npm run typecheck && npm run build
         working-directory: web

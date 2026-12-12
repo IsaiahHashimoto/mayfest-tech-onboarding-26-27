@@ -1,4 +1,4 @@
-// Run from the student repository root with Node 20+ and the local web app running.
+// Run from the student repository root with Node 24 and the local web app running.
 import { readFile, writeFile } from "node:fs/promises";
 try {
   const origin = new URL(process.argv[2] || "http://127.0.0.1:3000");

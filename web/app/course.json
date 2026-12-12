@@ -21,6 +21,11 @@
         "Practice updating the lineup, showing stages on a map and keeping useful information visible when the phone loses service."
       ],
       [
+        "Which project should I open?",
+        "Use the 2026\u201327 starter for your code and keep this guide open in a browser. When a lesson links to Dillo Day 2026, read the older code to see how a real feature works. Your own project already has the newer tools it needs.",
+        "If you copied the starter before the December 12 upgrade, check the expo entry in `mobile/package.json`. If it starts with 52, save your changes on a branch. Make a fresh private copy of the updated template and move your feature edits over one at a time. Keep the new package files and run the tests after each change."
+      ],
+      [
         "How to work through the guide",
         "Start with Getting Started to learn the tools and run your copy. The design lessons and mobile workshop show you how to sketch a screen, build it and try it on a phone. Project Instructions lists the six changes you\u2019ll make in your own copy.",
         "For each change, write down what a visitor should see. Try it yourself, then write a test that catches a mistake.",
@@ -43,6 +48,12 @@
     "desc": "Follow Lake Effect from a file on your computer to a row on a phone. You can come back to this page whenever you see an unfamiliar name. The next two lessons explain what to install.",
     "sections": [
       [
+        "What to install for 2026\u201327",
+        "Install Node.js 24 LTS, Git and VS Code. The Development Environment lesson walks you through this. Run `npm ci` once inside each app folder. It reads the version list in `package-lock.json` and installs the matching tools. You don\u2019t need a global copy of Expo or Next.js.",
+        "The phone and website use separate packages. The phone follows Expo\u2019s compatibility list. The website uses Next.js 16, React 19.3 and Tailwind CSS 4, following the approach in Mayfest\u2019s 2026\u201327 bookings project.",
+        "When comparing projects, check each folder\u2019s `package.json` first. A version number in an old tutorial describes that project. Keep your starter\u2019s own versions."
+      ],
+      [
         "Where the schedule comes from",
         "Open a file called `schedule.json` in the starter and you\u2019ll see a list of sets. JSON is a way to store labeled information as text. Lake Effect has an artist name, a stage, a time and a short identifier (`lake`). The identifier lets the app open the right set even when two artists have the same name."
       ],
@@ -54,9 +65,9 @@
       ],
       [
         "How it works on a phone",
-        "React Native turns React components into phone controls such as text and scrolling lists. Expo provides the tools to build and run the app. The starter uses Expo SDK 52, the version of the toolkit used for Dillo Day 2026.",
+        "React Native turns React components into phone controls such as text and scrolling lists. Expo provides the tools to build and run the app. The starter pairs Expo SDK 58 with React Native 0.88 and React 19.3. Expo tests these versions together. The Dillo Day 2026 app used SDK 52 and React Native 0.76.",
         "Expo Router connects a screen to an address. Tapping Lake Effect opens `/event/lake`. The detail screen uses `lake` to look up that set.",
-        "NativeWind lets you style those controls with short names such as `font-bold`. Xcode builds the iPhone app on a Mac. Its Simulator lets you try the app on a virtual iPhone."
+        "The starter uses React Native\u2019s built-in StyleSheet to size and space text. The older app used NativeWind, which translates short class names into styles. Xcode builds the iPhone app on a Mac. Its Simulator lets you try the app on a virtual iPhone."
       ],
       [
         "How it works in a browser",
@@ -71,6 +82,11 @@
         "How the team shares changes",
         "VS Code is where you edit files. Git records snapshots of your work called commits. GitHub stores those commits online so a reviewer can see what changed.",
         "GitHub Actions runs checks automatically when you push changes. Vercel can give you a link to a working website preview. Expo Application Services (EAS) can build a version of the phone app for someone else to install."
+      ],
+      [
+        "How to choose where data lives",
+        "Think about who needs to see a change. A saved set on one phone can stay in AsyncStorage. If every visitor should see a new start time immediately, a Firestore listener can receive the update. For a report that connects artists, stages and bookings, Supabase lets you join related tables in a PostgreSQL database.",
+        "Dillo Day 2026 uses Firebase. The bookings project uses Supabase and runs its Next.js site on Cloudflare Workers through OpenNext. This workshop uses Vercel for grading and gives you a separate Cloudflare preview exercise. You can finish setup with the three example sets before connecting any service."
       ]
     ]
   },
@@ -111,8 +127,9 @@
         "Install the tools",
         "A terminal is a window where you type commands. Run each command separately and wait for it to finish before entering the next one.",
         "Install VS Code from https://code.visualstudio.com and Git from https://git-scm.com/downloads.",
-        "Install Node.js 20 for this project from https://nodejs.org/dist/latest-v20.x/ (choose the .pkg installer for Mac or the .msi installer for Windows). Node runs JavaScript on your computer. It comes with npm, which installs the code libraries the project uses.",
-        "Restart VS Code and choose Terminal \u2192 New Terminal. Run `git --version`, `node --version` and `npm --version`. Each should print a version. For Node, look for `v20` at the start."
+        "Install Node.js 24 LTS for this project from https://nodejs.org/dist/latest-v24.x/ (choose the .pkg installer for Mac or the .msi installer for Windows). Node runs JavaScript on your computer. It comes with npm, which installs the code libraries the project uses.",
+        "Restart VS Code and choose Terminal \u2192 New Terminal. Run `git --version`, `node --version` and `npm --version`. Each should print a version. For Node, look for `v24` at the start.",
+        "If you use nvm on macOS or Linux, run `nvm install` and `nvm use` in the top folder of your copy. Both read the version from `.nvmrc`. Open a new terminal and check the version again if npm warns about the Node version."
       ],
       [
         "Make a private copy",
@@ -137,6 +154,7 @@
       [
         "Try the phone app",
         "On a Mac, follow the Xcode and Simulator lesson to install an iPhone simulator. If you\u2019re working on the website first, continue to Design and testing and return here later.",
+        "Run `npx expo install --check` in `mobile` to check the package versions. If an old install is still present, run `npm ci` here and repeat the check. An iOS build needs Xcode 26.4 or newer.",
         "Open a second terminal at the project root. Run `cd mobile`, then `npm ci`. Each app has its own libraries.",
         "Run `npm run ios -- --device` and choose an iPhone simulator. If Expo asks for a bundle identifier, enter a unique name for your practice app, such as `com.yourname.festivalguide`. The first build takes time.",
         "Open Lake Effect. Check for Lake Stage and 14:00, then go back to the schedule. On Android, start an emulator in Android Studio and use `npm run android` instead."
@@ -174,6 +192,18 @@
         "A test of one function can pass even if the website sends it the wrong stage. Check both ways of using the filter while your local website runs.",
         "Open `/api/schedule?stage=North%20Tent` on the same local server. The browser uses `%20` for a space. Look for a single result with the ID `paper`.",
         "Open `/demo?stage=Unknown`. You should see an empty schedule and a See all stages link. Follow it to get back to all three sets."
+      ],
+      [
+        "Test a single component",
+        "A component test shows one piece of the screen with data you control. This helps you find a display mistake without starting a simulator or clicking through the whole app.",
+        "In `web`, run `npm test`. Open `tests/SetList.test.tsx`. Two performances can share a name. The test checks that each link still leads to the right ID and that visitors can reset an empty list.",
+        "In `mobile`, run `npm test`. Jest and React Native Testing Library render the detail screen. In `tests/detail.test.tsx`, a mock supplies a pretend route ID. An invalid ID should show Set unavailable. Try changing that message, watch the test fail and undo the change."
+      ],
+      [
+        "Test a whole browser journey",
+        "Playwright opens a browser and uses the built website like a visitor. Start in `web` after running `npm ci`. Run the commands below one line at a time. The first downloads a test browser. The second builds your current code. The third starts a temporary server and runs the tests.",
+        "Read `e2e/schedule.spec.ts`. One test chooses North Tent, opens Paper Moons and returns to the same filter. Another tries an unknown stage at a width of 320 pixels and gets back to the full schedule.",
+        "Add a test for your new artist search before building it. Start with a search that should produce no matches, then clear it and check that the lineup returns. Rebuild after each code change. If a check fails, look for the first action or expectation that failed in the terminal."
       ],
       [
         "Ask for a review",
@@ -251,6 +281,11 @@
     "desc": "Use this checklist to distinguish a working student festival guide from a release-ready replacement for the real app.",
     "sections": [
       [
+        "Read the old app alongside your starter",
+        "Open the 2026 app\u2019s `package.json` and compare it with `mobile/package.json`. The original uses Expo 52, React Native 0.76, React 18 and NativeWind 4. Your starter uses Expo 58, React Native 0.88, React 19.3 and StyleSheet.",
+        "Trace a tap from a schedule row to a detail screen in both projects. Identify the set ID, the screen that reads it and the message shown when it is missing. Borrow the behavior and implement it with your starter\u2019s tools."
+      ],
+      [
         "Core student build",
         "The workshop covers a typed schedule, Expo Router navigation, set details, saved sets, a map with stage selection, Firestore-backed announcements, failure and retry states, and a companion Next.js website. Students still have to implement and demonstrate the assignments."
       ],
@@ -280,12 +315,12 @@
       [
         "Prepare the simulator",
         "Xcode builds the native iOS app. Simulator runs it on a virtual iPhone. Metro serves the JavaScript that defines your screens. You will use all three for different parts of the same edit.",
-        "On a Mac, open Xcode and complete its first-launch setup. In Settings, install an iOS simulator runtime under Components or Platforms, depending on your Xcode version. Under Locations, check which Command Line Tools installation is selected.",
-        "In Terminal run the commands below. The first should print an Xcode version; the second should list at least one available iPhone. If the active developer path points to CommandLineTools, use the per-terminal export shown here. It does not change your Mac\u2019s global setting."
+        "On a Mac, open Xcode 26.4 or newer and complete its first-launch setup. In Settings, install an iOS simulator runtime under Components or Platforms, depending on your Xcode version. Under Locations, check which Command Line Tools installation is selected.",
+        "In Terminal run the commands below. After the export, check that the version is at least 26.4 and the device list contains an iPhone with iOS 16.4 or newer. If the active developer path points to CommandLineTools, use the per-terminal export shown here. It does not change your Mac\u2019s global setting."
       ],
       [
         "Compile the training app",
-        "Open a terminal at the onboarding repository root. Install the locked dependencies and select an iPhone simulator when Expo prompts. The first native build can take several minutes.",
+        "Open a terminal in the top folder of your private starter copy. Install the locked dependencies and select an iPhone simulator when Expo prompts. The first native build can take several minutes.",
         "When asked for a bundle identifier, use a unique identifier for your training app. Keep the Dillo production identifier out of this project.",
         "Once the app opens, tap Lake Effect, check the stage and time, and navigate back. Change the schedule heading in mobile/app/index.tsx and save. Observe the result while Metro is running."
       ],
@@ -311,7 +346,7 @@
     "sections": [
       [
         "Read the box model",
-        "In web/app/demo/page.tsx, give each list item the class set-card and wrap the artist link and stage/time in separate elements. Add the CSS below to web/app/style.css. Padding separates content from the border; gap separates the children.",
+        "In `web/app/demo/SetList.tsx`, give each list item the class set-card and wrap the artist link and stage/time in separate elements. Add the CSS below to web/app/style.css. Padding separates content from the border; gap separates the children.",
         "In browser developer tools inspect the box model. Toggle padding off, then toggle gap off. Describe which two distances changed. Change the background theme and confirm that the labels remain readable."
       ],
       [
@@ -321,8 +356,8 @@
       ],
       [
         "Translate the design to React Native",
-        "In mobile/app/index.tsx, replace the wrapper around one set with the View below. StyleSheet uses JavaScript objects. A native View defaults to column layout. Text must be inside a Text component, and navigation should remain a Link or accessible Pressable.",
-        "Render the same data with NativeWind once the StyleSheet version works. Compare p-4 and gap-2 with the explicit values. Keep one styling approach for the final component.",
+        "In `mobile/app/index.tsx` (or `mobile/app/(tabs)/index.tsx` after the navigation lesson), merge the example styles into your existing StyleSheet and replace one row inside the list. Keep the existing imports and the row\u2019s key. StyleSheet uses JavaScript objects. A native View defaults to column layout. Text must be inside a Text component, and navigation should remain a Link or accessible Pressable.",
+        "Compare the older app\u2019s NativeWind classes `p-4` and `gap-2` with the starter\u2019s `padding: 16` and `gap: 8`. Keep StyleSheet in your mobile copy. On the web, look for the Tailwind 4 class `space-y-4` in SetList and use the browser inspector to see which margins it changes.",
         "In Simulator, try a smaller iPhone and a larger text size. Keep the artist and time visible without truncating critical information. Capture the web and iOS results side by side."
       ]
     ]
@@ -431,7 +466,7 @@
     "sections": [
       [
         "Build it",
-        "Open mobile/app/index.tsx. A component renders a view from data. Props carry data into a component, while state remembers a choice between renders. Extract a SetRow component that receives one show. Give the parent a selected stage using useState. Render an All button and one Pressable per distinct stage. Derive the visible rows from the selected stage during render. Use NativeWind for spacing and a selected label that remains understandable without color."
+        "Open `mobile/app/index.tsx` or `mobile/app/(tabs)/index.tsx` if you have moved the schedule into tabs. A component renders a view from data. Props carry data into a component, while state remembers a choice between renders. Extract a SetRow component that receives one show. Give the parent a selected stage using useState. Render an All button and one Pressable per distinct stage. Derive the visible rows from the selected stage during render. Use StyleSheet for spacing and a selected label that remains understandable without color."
       ],
       [
         "Try it",
@@ -452,7 +487,7 @@
       ],
       [
         "Try it",
-        "Save a set, close and reopen the app, then remove it. It should appear only once after repeated taps. A failed write should show a retry action. Use a Jest Expo test with mocked storage to cover a rejected write."
+        "Save a set, close and reopen the app, then remove it. It should appear only once after repeated taps. A failed write should show a retry action. In `mobile/tests/detail.test.tsx`, mock AsyncStorage so a write rejects. Tap Save and check that Retry appears. Run `npm test` from `mobile` and keep the existing missing-set test passing."
       ]
     ]
   },
@@ -465,12 +500,16 @@
     "sections": [
       [
         "Build it",
-        "Keep the fixture as a fallback. In a training-only Firebase project use the Firestore and Auth emulators. From mobile install the Firebase JS SDK version used by Dillo (`npm install firebase@11`). Initialize it in a separate module. Connect to the emulators before performing reads and use a simulator-reachable host. Seed a shows collection with the fixture IDs as document IDs. Subscribe to it from a hook and return the unsubscribe function from useEffect. Render loading, empty, data and error states separately.",
+        "Firestore stores a set as a document. A listener tells the app when a document changes, which makes it useful for a last-minute stage move. Start with the local JSON list so the screen still works without a connection.",
+        "From `mobile` run `npx expo install firebase`. Use Firebase JS SDK 12 or newer for this starter. Dillo\u2019s older dependency list used version 11. Use a demo project ID such as `demo-mayfest` throughout the exercise.",
+        "In a separate practice folder with Java 21 or newer, run `npx firebase-tools init emulators`. Choose Authentication, Firestore and the emulator UI. Run `npx firebase-tools emulators:start --project demo-mayfest --only auth,firestore`. Leave that terminal running.",
+        "Use the emulator UI address shown in the terminal. Create the collection `shows` and add one document per set with its ID, artist, stage, time and a numeric position. Use `lake` as the first document ID. Keep times as text.",
+        "Initialize Firebase once in a separate module. Connect Firestore and Auth to the emulators before making any requests. For iOS Simulator use `127.0.0.1`, for the Android Studio emulator use `10.0.2.2`. Match the ports shown by the CLI. Subscribe to shows ordered by position inside `useEffect` and return the unsubscribe function so leaving the screen stops the listener.",
         "For an auth exercise, sign in as one emulator user and store favorites under users/{uid}/favorites. Write rules allowing only the matching uid to read or write that user's favorites. Sign in as a second emulator user and show that the first user's favorites are inaccessible."
       ],
       [
         "Try it",
-        "Change a stage in the emulator. The screen should update without a reload. Stop the emulator and demonstrate the fallback. Never import the Dillo Firebase configuration or credentials."
+        "Move a set to another stage in the emulator and watch the app update. Then stop the emulator. A listener may serve cached data while offline. Check that visitors can still read the last schedule. Simulate an explicit read failure too and verify the fallback and Retry action. Keep production credentials out of this exercise."
       ]
     ]
   },
@@ -483,19 +522,27 @@
     "sections": [
       [
         "Build it",
-        "Inspect the worked web example in web/app/demo/page.tsx and its GET form. Both the page and API call web/lib/schedule.cjs. Your assignment is to add an optional artist-name search alongside stage selection. Write an example for two combined filters and one for no matches, then implement the feature in both interfaces."
+        "Inspect the worked web example in web/app/demo/page.tsx and its GET form. Both the page and API call web/lib/schedule.cjs. Your assignment is to add an optional artist-name search alongside stage selection. Write an example for two combined filters and one for no matches, then implement the feature in both interfaces.",
+        "Next.js 16 supplies page inputs as promises. In `web/app/demo/page.tsx`, read `const { stage, artist } = await searchParams` after adding artist to the input type. Handle repeated values the way the existing stage filter does. In `web/app/api/schedule/route.ts`, use `new URL(request.url).searchParams`. The API receives a normal request. Both paths should call the same filtering function."
       ],
       [
         "Try it",
-        "Open /event/lake directly, /event/missing for a 404 and /api/schedule?stage=North%20Tent for one stage. Tab through every link and filter without a mouse. Port a single style to Tailwind and compare it to the equivalent NativeWind class on mobile."
+        "Open /event/lake directly, /event/missing for a 404 and /api/schedule?stage=North%20Tent for one stage. Tab through every link and filter without a mouse. Try adding the Tailwind 4 class `font-semibold` to the artist link in `web/app/demo/SetList.tsx`. Compare it to `fontWeight: \"600\"` in the mobile StyleSheet."
       ],
       [
-        "Database extension",
-        "Replace the JSON read behind the route with a Drizzle select on a local Postgres or disposable Supabase database. Model id as the primary key, generate a migration, seed the fictional artists and verify the endpoint still returns the same fields. Keep DATABASE_URL server-only. Compare this boundary with Firestore client rules. For a sign-in extension, study the original learning app's NextAuth provider and protect a saved-sets page using a development account."
+        "Try Supabase with the same data",
+        "Optional database exercise. Mayfest\u2019s bookings project uses Supabase. Its PostgreSQL database organizes data into tables. A row holds one set, and a primary key prevents two rows from sharing an ID. The SQL below creates a read-only example for visitors in a new disposable Supabase project. Run it once in that project\u2019s SQL Editor.",
+        "Add your own fourth set with position 4. In `web`, install `npm install @supabase/supabase-js`. Put the practice project URL and publishable key in `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Restart the development server. Keep secret keys out of the app.",
+        "In the schedule API, use the query in the next section and pass its result to the same filter as before. Compare the JSON response to the original. Make sure a visitor can read the schedule but cannot edit it. Keep personal favorites out of this public table."
+      ],
+      [
+        "Read sets in schedule order",
+        "Add the import at the top of `web/app/api/schedule/route.ts` and use the remaining lines inside an async GET handler. Remove the old JSON import if it also defines shows. The query uses position to preserve lineup order even when two sets start at the same time. Keep this exercise on a separate branch so the core project still runs without keys."
       ],
       [
         "Graded contract",
-        "Keep the original three fixture IDs, artists and stages. Implement the artist query parameter as case-insensitive substring search with outer whitespace trimmed. Combine artist and stage using AND, preserve fixture order, and return an empty JSON array for no matches. Submit your preview URL in the Autograder."
+        "Keep the original three fixture IDs, artists and stages. Implement the artist query parameter as case-insensitive substring search with outer whitespace trimmed. Combine artist and stage using AND, preserve fixture order, and return an empty JSON array for no matches. Submit your preview URL in the Autograder.",
+        "Use your own accessible Vercel URL ending in `.vercel.app`. The grader checks the API, including your fourth set. It does not accept a localhost address or a Cloudflare URL. The separate test-design assignment scores how many deliberately broken filters your cases detect. Attach your test file or preview link to your PR because the site does not store grades."
       ]
     ]
   },
@@ -508,8 +555,20 @@
     "sections": [
       [
         "Build it",
-        "Run typecheck in each app, the fixture tests at the root, and npm run build in web. Check the Dillo workflow linked in the README. Add a formatting check with Prettier and a lint check with ESLint to the training workflow in your PR. Demonstrate that a deliberately failing change is caught, then fix it. Ask another Mayfest Tech member to download a fresh copy and follow the README.",
+        "At the project root run `node --test tests/*.cjs`. In each app run `npm run typecheck` and `npm test`. In web also run `npm run build` and `npm run test:e2e`. Check GitHub \u2192 Actions in your copy. The checks run on pushes and pull requests. Add Prettier and ESLint checks on your branch, demonstrate one failing check and fix it. Ask a Mayfest Tech member to reproduce the README steps.",
         "Read the Dillo EAS profiles. Identify the simulator build, the internal preview and the store release. Explain which one a reviewer should receive and why. Prepare an eas.json for a separate training project and a Vercel preview plan for the web app. No store submission or production deployment is part of this assignment."
+      ],
+      [
+        "Share a Vercel preview for grading",
+        "In Vercel, import your own training repository. Set the project root to `web`, choose Next.js and use Node 24. Vercel builds the website from that folder. Push a feature branch to get a preview for review.",
+        "Open the preview\u2019s `/demo` and `/api/schedule` in a signed-out browser. If sign-in is required, use a separate publicly reachable practice deployment containing fictional data only. Keep team access settings unchanged.",
+        "Paste just the HTTPS address ending in `.vercel.app` into the autograder. Choose Schedule and API implementation, then Grade submission. Share that same address and the commit with your reviewer."
+      ],
+      [
+        "Preview on Cloudflare Workers",
+        "Optional hosting exercise. OpenNext packages your Next.js project for Cloudflare Workers. Wrangler runs it on your computer so you can check for differences from Vercel before deploying anything.",
+        "Make a new practice branch. In `web`, run the commands below. If asked to generate OpenNext and Wrangler configuration files, choose the local defaults and give the Worker a training-only name. Follow https://opennext.js.org/cloudflare/get-started for the configuration.",
+        "Open the printed preview address. Check the schedule, the Paper Moons detail link and `/api/schedule?stage=North%20Tent`. Compare the results with Vercel and note any differences in your PR. Stop the preview with Control+C. You don\u2019t need to publish a Worker."
       ],
       [
         "Optional festival features",
