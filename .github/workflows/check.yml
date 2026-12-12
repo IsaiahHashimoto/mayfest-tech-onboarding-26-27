@@ -4,10 +4,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - run: node --test tests/*.cjs
       - run: npm ci && npm run typecheck
         working-directory: mobile
@@ -20,3 +20,9 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3000/demo > /dev/null
           node --test tests/http.mjs
+      - name: Check rendered components and browser journeys
+        working-directory: web
+        run: |
+          npm test
+          npx playwright install --with-deps chromium
+          npm run test:e2e

@@ -1,13 +1,14 @@
 import Link from "next/link";
+import SetList from "./SetList";
 import shows from "../../schedule.json";
 import { filterByStage } from "../../lib/schedule.cjs";
 
-export default function Schedule({
+export default async function Schedule({
   searchParams,
 }: {
-  searchParams: { stage?: string | string[] };
+  searchParams: Promise<{ stage?: string | string[] }>;
 }) {
-  const stage = [searchParams.stage].flat()[0] ?? "";
+  const stage = [(await searchParams).stage].flat()[0] ?? "";
   const visible = filterByStage(shows, stage);
   const stages = Array.from(new Set(shows.map((s) => s.stage)));
   return (
@@ -39,20 +40,7 @@ export default function Schedule({
         </select>
         <button>Show sets</button>
       </form>
-      {visible.length ? (
-        <ul>
-          {visible.map((s) => (
-            <li key={s.id}>
-              <Link href={"/event/" + s.id}>{s.artist}</Link> · {s.time} ·{" "}
-              {s.stage}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>
-          No sets on this stage. <Link href="/demo">See all stages</Link>
-        </p>
-      )}
+      <SetList shows={visible} />
     </main>
   );
 }

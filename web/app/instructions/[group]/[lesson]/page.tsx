@@ -32,13 +32,14 @@ function Inline({ s }: { s: string }) {
     </>
   );
 }
-export default function Page({
+export default async function Page({
   params,
 }: {
-  params: { group: string; lesson: string };
+  params: Promise<{ group: string; lesson: string }>;
 }) {
+  const route = await params;
   const i = pages.findIndex(
-    (p) => p.id === params.lesson && p.group === params.group,
+    (p) => p.id === route.lesson && p.group === route.group,
   );
   if (i < 0) notFound();
   const p = pages[i];

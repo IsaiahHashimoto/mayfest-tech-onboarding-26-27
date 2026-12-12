@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import shows from "../../../schedule.json";
-export default function Detail({ params }: { params: { id: string } }) {
-  const show = shows.find((s) => s.id === params.id);
+export default async function Detail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const show = shows.find((s) => s.id === id);
   if (!show) notFound();
   return (
     <>
