@@ -322,7 +322,13 @@
         "Compile the training app",
         "Open a terminal in the top folder of your private starter copy. Install the locked dependencies and select an iPhone simulator when Expo prompts. The first native build can take several minutes.",
         "When asked for a bundle identifier, use a unique identifier for your training app. Keep the Dillo production identifier out of this project.",
-        "Once the app opens, tap Lake Effect, check the stage and time, and navigate back. Change the schedule heading in mobile/app/index.tsx and save. Observe the result while Metro is running."
+        "Check that you can read Festival schedule below the navigation bar. Tap Lake Effect in the list. On the next screen, look for Lake Stage · 14:00. Use Back to return to all three sets. Change the schedule heading in mobile/app/index.tsx and save. Observe the result while Metro is running."
+      ],
+      [
+        "How do you know the tap worked?",
+        "An app can build successfully and still open the wrong screen. For example, an iPhone can show a confirmation prompt when you open a link. A screenshot of that prompt tells you nothing about the event details.",
+        "Open mobile/smoke.yaml in your starter. Maestro is a tool that acts like someone using the app. Read each line as a step. It looks for the schedule, taps the artist and checks the exact stage and time on the next screen. The list shows the time first, so checking the order helps prove you reached the detail screen.",
+        "The onboarding repository runs this check on a virtual iPhone in GitHub Actions. Its appId belongs to that temporary build. In your own copy, use the manual steps above with your own identifier. You do not need to install Maestro for this lesson."
       ],
       [
         "Find a failure in Xcode",
