@@ -1,17 +1,17 @@
 import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, ScrollView } from 'react-native';
 import shows from '../../schedule.json';
 
 export default function Detail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const show = shows.find(item => item.id === id);
   return (
-    <View style={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <Text accessibilityRole="header" style={styles.title}>
         {show?.artist ?? 'Set unavailable'}
       </Text>
       {show && <Text>{show.stage} · {show.time}</Text>}
-    </View>
+    </ScrollView>
   );
 }
 

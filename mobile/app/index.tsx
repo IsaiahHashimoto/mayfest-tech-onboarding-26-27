@@ -4,7 +4,7 @@ import shows from '../schedule.json';
 
 export default function Schedule() {
   return (
-    <ScrollView contentContainerStyle={styles.schedule}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.schedule}>
       <Text accessibilityRole="header" style={styles.heading}>Festival schedule</Text>
       {shows.map(show => (
         <View key={show.id}>

@@ -1,0 +1,7 @@
+appId: org.mayfest.training.smoke
+---
+- launchApp
+- assertVisible: "Festival schedule"
+- tapOn: "Lake Effect"
+- assertVisible: "Lake Stage · 14:00"
+- assertVisible: "Lake Effect"

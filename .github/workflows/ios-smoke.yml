@@ -10,7 +10,7 @@ permissions:
 jobs:
   simulator:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 55
     defaults:
       run:
         working-directory: mobile
@@ -20,6 +20,14 @@ jobs:
         with:
           node-version: 24
       - run: npm ci && npm run typecheck
+      - name: Install Maestro for simulator interactions
+        run: |
+          curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          cd "$RUNNER_TEMP"
+          echo "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  maestro.zip" | shasum -a 256 -c -
+          unzip -q maestro.zip
+          chmod +x maestro/bin/maestro
+          JAVA_HOME="$(/usr/libexec/java_home -v 21)" maestro/bin/maestro --version
       - name: Build and open a festival set on an iPhone
         env:
           CI: '1'
@@ -31,8 +39,7 @@ jobs:
           # Choose a training-only identifier for this disposable copy.
           node -e 'const fs=require("fs"),p="app.json",a=require("./app.json"); a.expo.ios={...a.expo.ios,bundleIdentifier:"org.mayfest.training.smoke"}; fs.writeFileSync(p,JSON.stringify(a))'
           npx expo run:ios --device "$id" --configuration Release --no-bundler
-          xcrun simctl openurl "$id" mayfesttraining:///event/lake
-          sleep 8
+          JAVA_HOME="$(/usr/libexec/java_home -v 21)" "$RUNNER_TEMP/maestro/bin/maestro" --device "$id" test smoke.yaml
           xcrun simctl io "$id" screenshot "$RUNNER_TEMP/lake-effect.png"
       - uses: actions/upload-artifact@v6
         with:
