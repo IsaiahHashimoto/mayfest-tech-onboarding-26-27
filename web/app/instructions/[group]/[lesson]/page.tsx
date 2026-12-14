@@ -1,3 +1,4 @@
+import { core, labs, grading, budget, duration } from "../../../pace";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import pages from "../../../course.json";
@@ -43,6 +44,11 @@ export default async function Page({
   );
   if (i < 0) notFound();
   const p = pages[i];
+  const track = p.optional ? labs : core;
+  const index = track.indexOf(p);
+  const previous = track[index - 1];
+  const next = track[index + 1];
+  const cutoff = p.extraFrom ?? p.sections.length;
   return (
     <>
       <a className="skip" href="#lesson">
@@ -76,7 +82,7 @@ export default async function Page({
           ].map((g) => (
             <details key={g} open>
               <summary>{group(g)}</summary>
-              {pages
+              {core
                 .filter((x) => x.group === g)
                 .map((x) => (
                   <Link
@@ -84,22 +90,46 @@ export default async function Page({
                     key={x.id}
                     href={url(x)}
                   >
-                    {x.label}
+                    {x.label}<small>{duration(x.minutes)}</small>
                   </Link>
                 ))}
             </details>
           ))}
+          <Link href="/autograder">Autograder<small>{duration(grading)}</small></Link>
+          <details open={p.optional}>
+            <summary>Optional labs</summary>
+            {labs.map(x => (
+              <Link key={x.id} href={url(x)} aria-current={x.id === p.id ? "page" : undefined}>
+                {x.label}<small>{duration(x.minutes)}</small>
+              </Link>
+            ))}
+          </details>
         </aside>
         <main id="lesson" tabIndex={-1}>
           <Link className="mobile-grader" href="/autograder">
             Open autograder →
           </Link>
           <div className="crumb">
-            {group(p.group)}　›　{p.label}
+            {p.optional ? "Optional lab" : "Core"} {index + 1} of {track.length + (p.optional ? 0 : 1)} · About {duration(p.minutes)}
           </div>
           <h1>{p.title}</h1>
           <p className="lead">{p.desc}</p>
-          {p.sections.map(([h, first, ...rest]) => (
+          {p.id === "introduction" && (
+            <section className="plan">
+              <h2>Plan for {budget}</h2>
+              <p>These estimates assume one introductory programming course. They include coding, debugging and grading. Downloads and waiting for a reviewer can take longer.</p>
+              <details>
+                <summary>See time estimates for all {core.length + 1} core pages</summary>
+                {core.map(x => <Link key={x.id} href={url(x)}>{x.label}<span>{duration(x.minutes)}</span></Link>)}
+                <Link href="/autograder">Autograder<span>{duration(grading)}</span></Link>
+              </details>
+            </section>
+          )}
+          {p.optional && <p>Outside the {budget} of core work. <Link href={url(core[0])}>Return to the course plan</Link></p>}
+          {[false, true].map(extra => {
+            if (extra && cutoff === p.sections.length) return null;
+            const sections = extra ? p.sections.slice(cutoff) : p.sections.slice(0, cutoff);
+            const content = sections.map(([h, first, ...rest]) => (
             <section id={slug(h)} key={h}>
               <h2>{h}</h2>
               <p>
@@ -139,19 +169,23 @@ export default async function Page({
               )}
               {p.id === "css" && h === "Read the box model" && <CardLab />}
             </section>
-          ))}
+            ));
+            return extra ? (
+              <details key="extra" className="extras">
+                <summary>{p.id === "step-5" ? "Optional Supabase lab · 1–2 hr" : "Optional Cloudflare preview and festival features · 2–4 hr"}</summary>
+                {content}
+              </details>
+            ) : <div key="main">{content}</div>;
+          })}
           <footer>
-            {i > 0 && (
-              <Link href={url(pages[i - 1])}>← {pages[i - 1].label}</Link>
-            )}
-            {pages[i + 1] && (
-              <Link href={url(pages[i + 1])}>{pages[i + 1].label} →</Link>
-            )}
+            {previous && <Link href={url(previous)}>← {previous.label}</Link>}
+            {next ? <Link href={url(next)}>{next.label} →</Link> :
+              <Link href="/autograder">Autograder →</Link>}
           </footer>
         </main>
         <aside className="toc">
           <strong>On this page</strong>
-          {p.sections.map(([h]) => (
+          {p.sections.slice(0, cutoff).map(([h]) => (
             <a key={h} href={"#" + slug(h)}>
               {h}
             </a>

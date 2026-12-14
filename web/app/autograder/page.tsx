@@ -1,4 +1,5 @@
 "use client";
+import { core, grading, duration } from "../pace";
 import Submission from "./Submission";
 import Link from "next/link";
 import { useState } from "react";
@@ -25,6 +26,8 @@ export default function Autograder() {
         ← Course guide
       </Link>
       <h1>Workshop autograder</h1>
+      <p>Core {core.length + 1} of {core.length + 1} · About {duration(grading)}</p>
+      <p>Run both assignments below, one at a time. Save your test cases and preview link in your pull request. <Link href="/instructions/project-instructions/step-6">Review the submission checklist</Link>.</p>
       <Submission />
       <details>
         <summary>Optional local diagnostics (unscored)</summary>

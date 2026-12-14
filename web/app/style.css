@@ -291,3 +291,26 @@ body > a {
 }
 
 .mobile-grader {display:none} @media(max-width:680px){.mobile-grader{display:inline-block;margin-bottom:.7rem}}
+
+.shell aside a small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.plan, .extras {
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  margin-block: 1.5rem;
+}
+.plan h2 { margin-top: 0; }
+.plan a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .3rem;
+}
+.plan span { color: var(--muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .plan a, .plan span { display: block; }
+}

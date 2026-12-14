@@ -54,3 +54,23 @@ test('HTTP grading of the actual unchanged demo earns zero implementation points
   const rows=await gradeApp(base);
   assert.equal(rows.reduce((n,r)=>n+r.earned,0),0);
 });
+
+test("every lesson shows a time and the core path skips optional labs", async () => {
+  const pages = (await import("../web/app/course.json", { with: { type: "json" } })).default;
+  const core = pages.filter(p => !p.optional);
+  const route = p => "/instructions/" + p.group + "/" + p.id;
+  for (const p of pages) {
+    const response = await get(route(p));
+    assert.equal(response.status, 200, p.id);
+    const html = (await response.text()).replaceAll("<!-- -->", "");
+    assert.match(html, p.optional ? /Optional lab \d+ of 6 · About \d/ : /Core \d+ of 14 · About \d/);
+    if (!p.optional) {
+      const next = core[core.indexOf(p) + 1];
+      const footer = html.split("<footer>")[1].split("</footer>")[0];
+      assert.ok(footer.includes('href="' + (next ? route(next) : "/autograder") + '"'), p.id);
+    }
+    if (p.id === "introduction") assert.ok(html.includes("Plan for 11–17 hours"));
+  }
+  const grader = (await (await get("/autograder")).text()).replaceAll("<!-- -->", "");
+  assert.match(grader, /Core 14 of 14 · About 30–45 min/);
+});

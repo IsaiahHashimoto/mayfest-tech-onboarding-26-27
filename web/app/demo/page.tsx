@@ -17,7 +17,7 @@ export default async function Schedule({
         ← Back to the mobile exercise
       </Link>
       <h1>Festival schedule</h1>
-      <p>Find a set by stage, then select an artist for details.</p>
+      <p>Allow about 5 minutes, included in the introduction. Find a set by stage, then select an artist for details.</p>
       <form action="/demo">
         <label htmlFor="stage">Stage</label>
         <select

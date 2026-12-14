@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { duration } from "./pace";
 import Link from "next/link";
 import pages from "./course.json";
 export default function Controls() {
@@ -42,7 +43,7 @@ export default function Controls() {
                   onClick={() => set("")}
                   href={"/instructions/" + p.group + "/" + p.id}
                 >
-                  {p.label}
+                  {p.label} · {p.optional && "Optional · "}{duration(p.minutes)}
                 </Link>
               ))
             : "No matching lessons"}

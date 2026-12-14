@@ -12,7 +12,7 @@ export const examples: Record<string, Record<string, string>> = {
   xcode: {
     "Prepare the simulator":
       "export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer\nxcodebuild -version\nxcrun simctl list devices available",
-    "Compile the training app": "cd mobile\nnpm ci\nnpm run ios -- --device",
+    "Compile the training app": "cd mobile\nnpm run ios -- --device",
     "Find a failure in Xcode": "open ios/*.xcworkspace",
   },
   css: {

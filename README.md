@@ -37,7 +37,7 @@ Rebuild after each web change before running the browser tests. Try the mobile f
 
 ## Your assignment
 
-Start with [the guided labs](lessons/field-guide.md). The starter implements a schedule, detail routes and a read-only web endpoint. Mobile filtering, artist search, saved sets and the backend are student assignments. Deliver one reviewed pull request per milestone. Include what you changed, how you tested it and one screenshot from each affected platform.
+Plan for **11–17 hours** of active work, including both autograder checks. Use one branch and one pull request for the fourth set, mobile stage filter, web artist search and tests. Saved sets, tabs, maps, announcements, databases and Cloudflare are optional. Allow extra time for downloads and reviewer replies. See [the guided labs](lessons/field-guide.md).
 
 ## Where the stack comes from
 
@@ -54,7 +54,7 @@ Open /instructions/getting-started/design-and-testing for the worked example. Th
 
 ## Mobile app workshop
 
-Start at /instructions/mobile-workshop/xcode for the iPhone simulator lab. Continue to /instructions/mobile-workshop/css for the interactive box model. The final three lessons walk through tab navigation, a venue map and announcements using the Dillo Day 2026 code as a reference. The starter remains small so students implement those features themselves.
+Start at /instructions/mobile-workshop/xcode for the iPhone simulator lab. Continue to /instructions/mobile-workshop/css for the interactive box model. Three optional labs walk through tab navigation, a venue map and announcements using the Dillo Day 2026 code as a reference. The starter remains small so students implement those features themselves.
 
 ## Grade student work
 
